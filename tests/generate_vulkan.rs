@@ -436,3 +436,38 @@ fn vulkan_without_extensions_omits_probe_api() {
     );
     try_compile_c(dir.path());
 }
+
+#[test]
+fn vulkan_warns_on_unusable_requested_extensions() {
+    // Selection drops an explicitly requested extension that the spec has
+    // disabled or never declared.  That used to happen silently, which is how
+    // VK_KHR_portability_subset (retired in Vulkan 1.4.370) quietly vanished
+    // from the example loaders.  Each such name must now get a warning.
+    let dir = tempfile::TempDir::new().unwrap();
+    let output = common::gloam()
+        .args([
+            "--api",
+            "vk=1.3",
+            "--extensions",
+            "VK_KHR_swapchain,VK_KHR_portability_subset,VK_KHR_not_a_real_extension",
+            "--out-path",
+            dir.path().to_str().unwrap(),
+            "c",
+        ])
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "unusable names warn, not fail");
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("'VK_KHR_portability_subset' is marked supported=\"disabled\""),
+        "disabled extension must be diagnosed, got: {stderr}"
+    );
+    assert!(
+        stderr.contains("'VK_KHR_not_a_real_extension' is not declared"),
+        "unknown extension must be diagnosed, got: {stderr}"
+    );
+    assert!(
+        !stderr.contains("'VK_KHR_swapchain'"),
+        "usable extension must not be diagnosed, got: {stderr}"
+    );
+}

@@ -20,15 +20,19 @@ const WGL_MANDATORY_EXTENSIONS: &[&str] =
 // Public entry point
 // ---------------------------------------------------------------------------
 
+/// Extensions declared in the XML but dropped during parsing, name → reason
+/// (see [`crate::ir::RawSpec::unavailable_extensions`]).
+pub type UnavailableExtensions = IndexMap<String, String>;
+
 pub fn parse_features_extensions(
     docs: &SpecDocs<'_, '_>,
     spec: Spec,
     platforms: &IndexMap<String, String>,
     diag: Diag,
-) -> Result<(Vec<RawFeature>, Vec<RawExtension>)> {
+) -> Result<(Vec<RawFeature>, Vec<RawExtension>, UnavailableExtensions)> {
     let features = parse_features(docs)?;
-    let extensions = parse_extensions(docs, spec, platforms, diag)?;
-    Ok((features, extensions))
+    let (extensions, unavailable) = parse_extensions(docs, spec, platforms, diag)?;
+    Ok((features, extensions, unavailable))
 }
 
 // ---------------------------------------------------------------------------
@@ -141,8 +145,9 @@ fn parse_extensions(
     spec: Spec,
     platforms: &IndexMap<String, String>,
     diag: Diag,
-) -> Result<Vec<RawExtension>> {
+) -> Result<(Vec<RawExtension>, UnavailableExtensions)> {
     let mut extensions: Vec<RawExtension> = Vec::new();
+    let mut unavailable = UnavailableExtensions::new();
     let mut seen_names = std::collections::HashSet::new();
 
     for node in docs.all_extensions() {
@@ -158,6 +163,10 @@ fn parse_extensions(
         // Spec gotcha #8: silently drop broken GLX extensions (they have
         // unresolvable type dependencies and are known-dead upstream).
         if spec == Spec::Glx && BROKEN_GLX_EXTENSIONS.contains(&name.as_str()) {
+            unavailable.insert(
+                name,
+                "is known-broken upstream (unresolvable type dependencies)".to_string(),
+            );
             continue;
         }
 
@@ -177,6 +186,14 @@ fn parse_extensions(
             .collect();
 
         if supported.is_empty() {
+            // Reserved placeholders and retired extensions (e.g.
+            // VK_KHR_portability_subset, removed in Vulkan 1.4.370) both
+            // land here.  Upstream's `comment=` usually says which.
+            let mut reason = format!("is marked supported=\"{supported_raw}\" in the spec");
+            if let Some(comment) = node.attribute("comment").filter(|c| !c.is_empty()) {
+                reason.push_str(&format!(" ({comment})"));
+            }
+            unavailable.insert(name, reason);
             continue;
         }
 
@@ -245,7 +262,7 @@ fn parse_extensions(
         }
     }
 
-    Ok(extensions)
+    Ok((extensions, unavailable))
 }
 // ---------------------------------------------------------------------------
 // Parse extension dependency attributes

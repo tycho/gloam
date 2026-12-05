@@ -30,6 +30,7 @@ pub(super) fn raw_spec(spec: Spec) -> RawSpec {
         commands: IndexMap::new(),
         features: vec![],
         extensions: vec![],
+        unavailable_extensions: IndexMap::new(),
     }
 }
 

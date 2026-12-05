@@ -99,17 +99,106 @@ pub fn build_feature_sets(
         want_predecessors: predecessors,
     };
 
+    let mut audit = RequestAudit::new(&ext_filter);
     let mut feature_sets = Vec::new();
     for batch in &batches {
         let spec = batch[0].spec();
         let apis: Vec<&str> = batch.iter().map(|r| r.api.as_str()).collect();
         let sources = fetch::load_spec(spec.as_str(), &apis, store)?;
         let raw = parse::parse(&sources, spec, diag)?;
+        audit.observe(&raw, batch);
         let fs = resolve_feature_set(&raw, batch, &config, &sources.source_keys)?;
         feature_sets.push(fs);
     }
+    audit.report(diag);
 
     Ok(feature_sets)
+}
+
+// ---------------------------------------------------------------------------
+// Explicit --extensions audit
+// ---------------------------------------------------------------------------
+
+/// What the run's parsed specs know about one explicitly requested extension
+/// name.  Ordered weakest → strongest: the best status seen across every
+/// batch wins, so a name only one spec/API of a multi-spec run can supply
+/// (e.g. an EGL name in `--api gl:core,egl`) is not misreported.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+enum RequestStatus {
+    /// No parsed spec declares it (typo, or a name from a spec not requested).
+    Unknown,
+    /// Declared, but dropped at parse time; carries the reason.
+    Unavailable(String),
+    /// Declared, but no batch requests an API in its `supported=` list.
+    NotForApi(Vec<String>),
+    /// Declared and selectable by at least one batch.
+    Usable,
+}
+
+/// Diagnoses explicitly requested extensions that cannot contribute anything
+/// to the output.  Selection itself filters them silently (by design: a
+/// GLES-only name in a merged GL+GLES2 build is fine), so without this a typo
+/// or an upstream retirement — e.g. VK_KHR_portability_subset leaving vk.xml —
+/// just vanishes from the generated loader with no hint why.
+struct RequestAudit {
+    /// Requested names in command-line order (includes, then sorted `all,`
+    /// pins), each with the best status observed so far.
+    names: IndexMap<String, RequestStatus>,
+}
+
+impl RequestAudit {
+    fn new(filter: &crate::cli::ExtensionFilter) -> Self {
+        let mut pins: Vec<&String> = filter.keep.iter().collect();
+        pins.sort();
+        let names = filter
+            .include
+            .iter()
+            .flatten()
+            .chain(pins)
+            .map(|n| (n.clone(), RequestStatus::Unknown))
+            .collect();
+        Self { names }
+    }
+
+    fn observe(&mut self, raw: &RawSpec, batch: &[ApiRequest]) {
+        if self.names.is_empty() {
+            return;
+        }
+        let api_set = spec_info::build_api_set(batch);
+        for (name, best) in self.names.iter_mut() {
+            let status = if let Some(ext) = raw.extensions.iter().find(|e| &e.name == name) {
+                if ext.supported.iter().any(|s| api_set.contains(s.as_str())) {
+                    RequestStatus::Usable
+                } else {
+                    RequestStatus::NotForApi(ext.supported.clone())
+                }
+            } else if let Some(reason) = raw.unavailable_extensions.get(name) {
+                RequestStatus::Unavailable(reason.clone())
+            } else {
+                RequestStatus::Unknown
+            };
+            if status > *best {
+                *best = status;
+            }
+        }
+    }
+
+    fn report(&self, diag: crate::diag::Diag) {
+        for (name, status) in &self.names {
+            let why = match status {
+                RequestStatus::Usable => continue,
+                RequestStatus::Unknown => "is not declared by any requested spec".to_string(),
+                RequestStatus::Unavailable(reason) => reason.clone(),
+                RequestStatus::NotForApi(supported) => format!(
+                    "is not supported by any requested API (supported: {})",
+                    supported.join(", ")
+                ),
+            };
+            diag.warn(format!(
+                "requested extension '{name}' {why}; it will not be generated"
+            ));
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
