@@ -14,12 +14,13 @@
 //! answered by the probe API: one `query_instance_extensions` call replaces
 //! the manual instance enumeration, and device selection probes each
 //! candidate once with `query_device_extensions` — a single enumeration
-//! answers every known extension (swapchain to qualify, portability subset
-//! to enable), and the winner's snapshot feeds `load_device_from_query` so
-//! device extensions are never enumerated twice.  The instance opts into
+//! answers every extension the loader knows (swapchain to qualify), and the
+//! winner's snapshot feeds `load_device_from_query`.  The instance opts into
 //! portability enumeration when the loader offers it, and the device
-//! enables `VK_KHR_portability_subset` when advertised (spec-required), so
-//! MoltenVK works out of the box.
+//! enables `VK_KHR_portability_subset` when advertised, so MoltenVK works
+//! out of the box.  That extension was retired from the spec in Vulkan
+//! 1.4.370 (KosmicKrisp made it unnecessary), so the loader no longer knows
+//! it; MoltenVK still advertises and requires it, so it is checked by name.
 //!
 //! Run with `--ci` to render one frame offscreen-style (hidden window), copy
 //! it back through a staging buffer, verify the center pixel, and exit.
@@ -995,14 +996,14 @@ unsafe fn setup(window: Window, ci: bool) -> Result<Ctx, i32> {
     unsafe { vkc.GetPhysicalDeviceMemoryProperties(pd, &mut memory_props) };
 
     // ---- Device (dynamic rendering + portability subset when advertised) --
-    // The selection probe already answered both questions — no
-    // re-enumeration.
     let mut enabled_device: Vec<&CStr> = vec![c"VK_KHR_swapchain"];
-    // Spec requirement: a portability-subset device must have the extension
-    // enabled.  (The name is passed through; the loader needs no types from
-    // it.)
-    if dev_avail.KHR_portability_subset() {
-        enabled_device.push(c"VK_KHR_portability_subset");
+    // MoltenVK advertises VK_KHR_portability_subset and requires it to be
+    // enabled.  Vulkan 1.4.370 retired the extension (conformant layered
+    // drivers such as KosmicKrisp don't need it), so the generated loader has
+    // no flag for it and it is looked up by name instead.
+    let portability_subset = c"VK_KHR_portability_subset";
+    if unsafe { device_has_extension(&vkc, pd, portability_subset) } {
+        enabled_device.push(portability_subset);
     }
     let dev_ptrs: Vec<*const c_char> = enabled_device.iter().map(|e| e.as_ptr()).collect();
 
@@ -1158,6 +1159,31 @@ unsafe fn setup(window: Window, ci: bool) -> Result<Ctx, i32> {
 
 /// Create the window surface through the generated loader's platform
 /// commands, selected from the winit handle.
+/// Whether `pd` advertises the device extension `name`, by a direct
+/// `vkEnumerateDeviceExtensionProperties` walk.  Only needed for names the
+/// generated loader doesn't know (see `VK_KHR_portability_subset` above);
+/// everything else comes from the `query_device_extensions` snapshot.
+unsafe fn device_has_extension(vkc: &vk::Vk, pd: vk::VkPhysicalDevice, name: &CStr) -> bool {
+    let mut count = 0u32;
+    let r = unsafe {
+        vkc.EnumerateDeviceExtensionProperties(pd, ptr::null(), &mut count, ptr::null_mut())
+    };
+    if r != vk::VK_SUCCESS || count == 0 {
+        return false;
+    }
+    let mut props: Vec<vk::VkExtensionProperties> =
+        vec![unsafe { std::mem::zeroed() }; count as usize];
+    let r = unsafe {
+        vkc.EnumerateDeviceExtensionProperties(pd, ptr::null(), &mut count, props.as_mut_ptr())
+    };
+    if r != vk::VK_SUCCESS && r != vk::VK_INCOMPLETE {
+        return false;
+    }
+    props[..count as usize]
+        .iter()
+        .any(|p| unsafe { CStr::from_ptr(p.extensionName.as_ptr()) } == name)
+}
+
 unsafe fn create_surface(
     vkc: &vk::Vk,
     instance: vk::VkInstance,

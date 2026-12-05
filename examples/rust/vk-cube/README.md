@@ -21,8 +21,10 @@ The counterpart C example ([../../c/vk-cube](../../c/vk-cube/)) goes the
 other way and lets SDL3 create the surface.
 
 The instance opts into portability enumeration when the loader offers it,
-and the device enables `VK_KHR_portability_subset` when advertised
-(spec-required), so MoltenVK works out of the box.
+and the device enables `VK_KHR_portability_subset` when advertised, so
+MoltenVK works out of the box. Vulkan 1.4.370 retired that extension
+(conformant layered drivers like KosmicKrisp don't need it), so the
+generated loader has no flag for it; the example checks for it by name.
 
 ## Run
 
@@ -50,7 +52,7 @@ glslc -O shaders/cube.frag -o shaders/cube.frag.spv
 The checked-in `gloam/` crate was generated with:
 
 ```sh
-gloam --api vk=1.3 --extensions VK_KHR_surface,VK_KHR_swapchain,VK_KHR_win32_surface,VK_KHR_xlib_surface,VK_KHR_wayland_surface,VK_EXT_metal_surface,VK_KHR_get_physical_device_properties2,VK_KHR_portability_enumeration,VK_KHR_portability_subset --out-path examples/rust/vk-cube/gloam rust --alias
+gloam --api vk=1.3 --extensions VK_KHR_surface,VK_KHR_swapchain,VK_KHR_win32_surface,VK_KHR_xlib_surface,VK_KHR_wayland_surface,VK_EXT_metal_surface,VK_KHR_get_physical_device_properties2,VK_KHR_portability_enumeration --out-path examples/rust/vk-cube/gloam rust --alias
 ```
 
 and can be refreshed in place with `cargo xtask regen examples`.
