@@ -413,6 +413,12 @@ pub struct RawSpec {
 
     /// All extensions from the combined XML.
     pub extensions: Vec<RawExtension>,
+
+    /// Extensions declared in the XML but dropped during parsing
+    /// (`supported="disabled"`, known-broken GLX extensions), name → reason.
+    /// Never selected; kept only so an explicit `--extensions` request that
+    /// names one can be diagnosed instead of silently ignored.
+    pub unavailable_extensions: IndexMap<String, String>,
 }
 
 #[cfg(test)]
