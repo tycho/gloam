@@ -76,7 +76,7 @@ gloam --api vk=1.3 \
 gloam --api gl:core=3.3,gles2=3.0 --merge \
       --out-path examples/rust/gl-triangle/gloam rust --alias --mx-global
 gloam --api vk=1.3 \
-      --extensions VK_KHR_surface,VK_KHR_swapchain,VK_KHR_win32_surface,VK_KHR_xlib_surface,VK_KHR_wayland_surface,VK_KHR_get_physical_device_properties2,VK_KHR_portability_enumeration \
+      --extensions VK_KHR_surface,VK_KHR_swapchain,VK_KHR_win32_surface,VK_KHR_xlib_surface,VK_KHR_wayland_surface,VK_EXT_metal_surface,VK_KHR_get_physical_device_properties2,VK_KHR_portability_enumeration \
       --out-path examples/rust/vk-cube/gloam rust --alias
 gloam --api vk=1.3 \
       --extensions VK_KHR_swapchain,VK_KHR_get_physical_device_properties2,VK_EXT_debug_utils,VK_KHR_timeline_semaphore,VK_KHR_synchronization2,VK_KHR_portability_enumeration \

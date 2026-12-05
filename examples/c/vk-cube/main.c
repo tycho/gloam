@@ -18,13 +18,15 @@
  * gloamVulkanQueryInstanceExtensions call replaces the manual instance
  * enumeration, and device selection probes each candidate once with
  * gloamVulkanQueryDeviceExtensions — a single enumeration answers every
- * known extension (swapchain to qualify, portability subset to enable), and
- * the winner's snapshot feeds gloamVulkanLoadDeviceFromQuery so device
- * extensions are never enumerated twice.
+ * extension the loader knows (swapchain to qualify), and the winner's
+ * snapshot feeds gloamVulkanLoadDeviceFromQuery.
  *
  * The instance opts into portability enumeration when the loader offers it,
- * and the device enables VK_KHR_portability_subset when advertised
- * (spec-required), so MoltenVK works out of the box.
+ * and the device enables VK_KHR_portability_subset when advertised, so
+ * MoltenVK works out of the box. That extension was retired from the spec in
+ * Vulkan 1.4.370 (KosmicKrisp made it unnecessary), so the loader no longer
+ * knows it; MoltenVK still advertises and requires it, so it is checked by
+ * name.
  *
  * Run with --ci to render one frame in a hidden window, copy it back
  * through a staging buffer, verify the center pixel, and exit.
@@ -186,6 +188,30 @@ static VkSemaphore *g_render_done;
 static VkImage g_depth_image;
 static VkDeviceMemory g_depth_memory;
 static VkImageView g_depth_view;
+
+/* Whether pd advertises the device extension name, by a direct
+ * vkEnumerateDeviceExtensionProperties walk. Only needed for names the
+ * generated loader doesn't know (VK_KHR_portability_subset); everything else
+ * comes from the gloamVulkanQueryDeviceExtensions snapshot. */
+static int device_has_extension(VkPhysicalDevice pd, const char *name)
+{
+    uint32_t count = 0, i;
+    VkExtensionProperties *props;
+    VkResult res;
+    int found = 0;
+
+    if (vkEnumerateDeviceExtensionProperties(pd, NULL, &count, NULL) != VK_SUCCESS || !count)
+        return 0;
+    props = (VkExtensionProperties *)calloc(count, sizeof(*props));
+    if (!props)
+        return 0;
+    res = vkEnumerateDeviceExtensionProperties(pd, NULL, &count, props);
+    if (res == VK_SUCCESS || res == VK_INCOMPLETE)
+        for (i = 0; i < count && !found; ++i)
+            found = strcmp(props[i].extensionName, name) == 0;
+    free(props);
+    return found;
+}
 
 static uint32_t find_memory_type(uint32_t type_bits, VkMemoryPropertyFlags required)
 {
@@ -918,8 +944,7 @@ int main(int argc, char **argv)
     vkGetPhysicalDeviceMemoryProperties(g_pd, &g_memory_props);
 
     /* Device: dynamic rendering, plus VK_KHR_portability_subset when the
-     * implementation advertises it (spec requirement). The selection probe
-     * already answered both questions — no re-enumeration. */
+     * implementation advertises it (MoltenVK requires it to be enabled). */
     {
         float priority = 1.0f;
         VkDeviceQueueCreateInfo qci = { .sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO };
@@ -929,10 +954,9 @@ int main(int argc, char **argv)
         VkResult res;
 
         enabled_dev[num_enabled_dev++] = VK_KHR_SWAPCHAIN_EXTENSION_NAME;
-        /* The probe flag is unconditional, but the extension's own macros
-         * sit behind VK_ENABLE_BETA_EXTENSIONS (provisional) — the name is
-         * just passed through, so use the literal. */
-        if (g_dev_exts.KHR_portability_subset)
+        /* Vulkan 1.4.370 retired this extension, so the generated loader has
+         * no flag for it; look it up by name. */
+        if (device_has_extension(g_pd, "VK_KHR_portability_subset"))
             enabled_dev[num_enabled_dev++] = "VK_KHR_portability_subset";
 
         qci.queueFamilyIndex = queue_family;
