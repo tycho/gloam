@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.7",
-    "describe": "0.7.7+50dfe90.dirty",
-    "commit": "50dfe905865bbecf2aeb83b96fb49cc2bdd904e5",
+    "version": "0.7.8",
+    "describe": "0.7.8+4ac1fe3.dirty",
+    "commit": "4ac1fe3fcaf5e7b7d467a2234f4de149697faf20",
     "command_line": "gloam --api egl --out-path examples/rust/egl-info/gloam rust --alias"
   },
   "provenance": {
@@ -32,7 +32,7 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/egl_angle_ext.xml",
-      "commit": "dc5c33695153c9354b8286684f6d0d3b5d74db90",
+      "commit": "f6ac46fa7b96ec1e0166bb99cf52adb9751b903c",
       "blob": "8e0552967066755410d122b9f3e3d41ad94e89e4"
     },
     "xxhash.h": {
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/egl.rs",
-      "blob": "8e4c3d0f05a7f10a2a8f73d48a51d4ef6f705293",
+      "blob": "b041cd81ce89307aef59bc8e798ec10841ecb030",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",

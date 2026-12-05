@@ -26,7 +26,7 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/egl_angle_ext.xml",
-      "commit": "dc5c33695153c9354b8286684f6d0d3b5d74db90",
+      "commit": "f6ac46fa7b96ec1e0166bb99cf52adb9751b903c",
       "blob": "8e0552967066755410d122b9f3e3d41ad94e89e4"
     },
     "gl.xml": {
@@ -40,8 +40,8 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/gl_angle_ext.xml",
-      "commit": "dc5c33695153c9354b8286684f6d0d3b5d74db90",
-      "blob": "67eca0d0344a1d2d136de08c32a6fc544ff55fbb"
+      "commit": "f6ac46fa7b96ec1e0166bb99cf52adb9751b903c",
+      "blob": "92dbe5c39efb7c58d39f7f10f6a717d70a6b24a7"
     },
     "glsl_exts.xml": {
       "repo": "tycho/gloam-registry",
@@ -61,8 +61,8 @@
       "repo": "KhronosGroup/Vulkan-Docs",
       "repo_url": "https://github.com/KhronosGroup/Vulkan-Docs",
       "path_in_repo": "xml/vk.xml",
-      "commit": "f0fe740e3ec9f3c060a5eb7ea11de0e2fdca85dc",
-      "blob": "8f8561bb5870622a16e74a1cea072a7aa4944619"
+      "commit": "ec77e84a2a1d5c56f4fead970a1db9150ec39d1b",
+      "blob": "dafb66033816b17440b370b03bfaafaa0bf913f7"
     },
     "vk_video/vulkan_video_codec_av1std.h": {
       "repo": "KhronosGroup/Vulkan-Headers",
