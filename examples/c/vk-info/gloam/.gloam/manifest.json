@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.7",
-    "describe": "0.7.7+50dfe90.dirty",
-    "commit": "50dfe905865bbecf2aeb83b96fb49cc2bdd904e5",
+    "version": "0.7.8",
+    "describe": "0.7.8+4ac1fe3.dirty",
+    "commit": "4ac1fe3fcaf5e7b7d467a2234f4de149697faf20",
     "command_line": "gloam --api vk=1.3 --extensions VK_KHR_swapchain,VK_KHR_get_physical_device_properties2,VK_EXT_debug_utils,VK_KHR_timeline_semaphore,VK_KHR_synchronization2,VK_KHR_portability_enumeration --out-path vk-info/gloam c --loader"
   },
   "provenance": {
@@ -11,8 +11,8 @@
       "repo": "KhronosGroup/Vulkan-Docs",
       "repo_url": "https://github.com/KhronosGroup/Vulkan-Docs",
       "path_in_repo": "xml/vk.xml",
-      "commit": "f0fe740e3ec9f3c060a5eb7ea11de0e2fdca85dc",
-      "blob": "8f8561bb5870622a16e74a1cea072a7aa4944619"
+      "commit": "ec77e84a2a1d5c56f4fead970a1db9150ec39d1b",
+      "blob": "dafb66033816b17440b370b03bfaafaa0bf913f7"
     },
     "vulkan/vk_platform.h": {
       "repo": "KhronosGroup/Vulkan-Headers",
@@ -32,7 +32,7 @@
   "output": [
     {
       "path": "include/gloam/vk.h",
-      "blob": "a653a9a882481e692ac8fe1f4dcf2f80c953afea",
+      "blob": "fba737a12d979e517d233a9f518f99942b6f80b3",
       "derived_from": [
         "vk.xml",
         "vulkan/vk_platform.h",
@@ -57,7 +57,7 @@
     },
     {
       "path": "src/vk.c",
-      "blob": "249f3c156c863adf2ec3d81c7453b297a8c560f2",
+      "blob": "39d18e356d38d9147a5fdb19784b4177cbae4640",
       "derived_from": [
         "vk.xml",
         "vulkan/vk_platform.h",

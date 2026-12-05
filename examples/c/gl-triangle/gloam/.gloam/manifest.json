@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.7",
-    "describe": "0.7.7+50dfe90.dirty",
-    "commit": "50dfe905865bbecf2aeb83b96fb49cc2bdd904e5",
+    "version": "0.7.8",
+    "describe": "0.7.8+4ac1fe3.dirty",
+    "commit": "4ac1fe3fcaf5e7b7d467a2234f4de149697faf20",
     "command_line": "gloam --api gl:core=3.3,gles2=3.0,egl=1.5 --merge --extensions GL_KHR_debug,GL_EXT_texture_filter_anisotropic,EGL_ANGLE_platform_angle,EGL_ANGLE_platform_angle_d3d,EGL_ANGLE_platform_angle_metal,EGL_ANGLE_platform_angle_opengl,EGL_ANGLE_platform_angle_vulkan --out-path gl-triangle/gloam c --alias"
   },
   "provenance": {
@@ -32,7 +32,7 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/egl_angle_ext.xml",
-      "commit": "dc5c33695153c9354b8286684f6d0d3b5d74db90",
+      "commit": "f6ac46fa7b96ec1e0166bb99cf52adb9751b903c",
       "blob": "8e0552967066755410d122b9f3e3d41ad94e89e4"
     },
     "gl.xml": {
@@ -46,8 +46,8 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/gl_angle_ext.xml",
-      "commit": "dc5c33695153c9354b8286684f6d0d3b5d74db90",
-      "blob": "67eca0d0344a1d2d136de08c32a6fc544ff55fbb"
+      "commit": "f6ac46fa7b96ec1e0166bb99cf52adb9751b903c",
+      "blob": "92dbe5c39efb7c58d39f7f10f6a717d70a6b24a7"
     },
     "glsl_exts.xml": {
       "repo": "tycho/gloam-registry",
@@ -83,7 +83,7 @@
     },
     {
       "path": "include/gloam/egl.h",
-      "blob": "71ffeaa627d61ddd51f34253bb05b59f98b6f43d",
+      "blob": "7338d7706744a0a780dcd136d54627473c29c430",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",
@@ -94,7 +94,7 @@
     },
     {
       "path": "include/gloam/gl.h",
-      "blob": "684a2e9525c92104045ae38b368f002fb03bce6a",
+      "blob": "97ec50d385de75731881ff4ccd70782a81bf4029",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",
@@ -113,7 +113,7 @@
     },
     {
       "path": "src/egl.c",
-      "blob": "e4156d2cf36a3470afbe544e426a211d9dcf6a73",
+      "blob": "69feeb902d01c192b1319dae9338dc392b24538a",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",
@@ -124,7 +124,7 @@
     },
     {
       "path": "src/gl.c",
-      "blob": "34b6d561edaf3db77ecc51dea6995710f67741fc",
+      "blob": "8867b81d6b099afa25825fe934f40c5f86b5a062",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",
