@@ -31,12 +31,32 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: ./scripts/fetch_bundled.sh
 
+      - name: Check for bundle changes
+        # The bundler carries forward each repo's previous commit pin when the
+        # content we bundle from it is unchanged, so a week with no relevant
+        # upstream movement leaves bundled/ byte-identical.  Everything below
+        # only exists to validate and publish a changed bundle; skip it all
+        # rather than spend the build/test/example cycle on a no-op.
+        id: bundle
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- bundled)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "bundled/ is unchanged from upstream; nothing to update." \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short -- bundled
+          fi
+
       - name: Build with updated files
+        if: steps.bundle.outputs.changed == 'true'
         # This is the primary validity check: include_str! will fail at
         # compile time if any fetched file is empty or missing.
         run: cargo build --release --no-default-features
 
       - name: Re-bless golden snapshots
+        if: steps.bundle.outputs.changed == 'true'
         # tests/golden.rs pins generated output byte-for-byte.  A spec update
         # that changes resolved content must re-bless the snapshots in the
         # same PR — the tests/golden/ diff then documents exactly how the new
@@ -46,9 +66,11 @@ jobs:
         run: cargo test --release --no-default-features --test golden
 
       - name: Run test suite against updated files
+        if: steps.bundle.outputs.changed == 'true'
         run: cargo test --release --no-default-features
 
       - name: Regenerate example loader trees
+        if: steps.bundle.outputs.changed == 'true'
         # Replays each tree's recorded command against the refreshed bundle
         # (`--fresh`: locked regen would refuse pins the new bundle no longer
         # satisfies).  Regenerated files embed gloam's own version/commit, so
@@ -85,6 +107,7 @@ jobs:
           fi
 
       - name: Install example build dependencies
+        if: steps.bundle.outputs.changed == 'true'
         # SDL3 (gl-triangle, vk-cube) isn't packaged on ubuntu-latest, so
         # examples/c fetches and builds it from source; X11 headers give it a
         # real video backend to compile against.  The Rust examples load
@@ -102,6 +125,7 @@ jobs:
             libxss-dev libxtst-dev
 
       - name: Build examples against the updated loaders
+        if: steps.bundle.outputs.changed == 'true'
         # The examples use the generated API the way downstream projects do,
         # so this catches spec updates that break consumers — e.g. Vulkan
         # 1.4.370 retiring VK_KHR_portability_subset removed a presence flag
@@ -113,6 +137,7 @@ jobs:
       # with its git describe) for the PR body, straight from the manifest the
       # bundler just wrote.
       - name: Summarize provenance
+        if: steps.bundle.outputs.changed == 'true'
         id: prov
         run: |
           set -euo pipefail
@@ -128,6 +153,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Open pull request
+        if: steps.bundle.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
