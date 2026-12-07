@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.9](https://github.com/tycho/gloam/compare/0.7.8...0.7.9) - 2026-12-07
+
+### Added
+
+- *(ci)* build the examples in the bundled-spec update workflow
+- *(ci)* skip update-bundled build if bundles don't change
+- warn when a requested extension cannot be generated
+
+### Fixed
+
+- *(ci)* add all SDL-related dependencies to update-bundled build test
+- *(examples)* check for `VK_KHR_portability_subset` by name
+
+### Other
+
+- *(examples)* bump SDL3 tag version
+- *(cargo)* update locked dependencies
+- update bundled specs, headers, and provenance
+
 ## [0.7.8](https://github.com/tycho/gloam/compare/0.7.7...0.7.8) - 2026-11-27
 
 ### Other
