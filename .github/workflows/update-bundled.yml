@@ -91,7 +91,15 @@ jobs:
         # every windowing/GL/Vulkan library at runtime and need nothing.
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libx11-dev libxext-dev
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake git make ninja-build pkg-config \
+            libasound2-dev libaudio-dev libdbus-1-dev libdecor-0-dev libdrm-dev \
+            libegl1-mesa-dev libfribidi-dev libgbm-dev libgl1-mesa-dev \
+            libgles2-mesa-dev libibus-1.0-dev libjack-dev libpipewire-0.3-dev \
+            libpulse-dev libsndio-dev libthai-dev libudev-dev liburing-dev \
+            libusb-1.0-0-dev libwayland-dev libx11-dev libxcursor-dev \
+            libxext-dev libxfixes-dev libxi-dev libxkbcommon-dev libxrandr-dev \
+            libxss-dev libxtst-dev
 
       - name: Build examples against the updated loaders
         # The examples use the generated API the way downstream projects do,
