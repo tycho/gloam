@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.8",
-    "describe": "0.7.8+4ac1fe3.dirty",
-    "commit": "4ac1fe3fcaf5e7b7d467a2234f4de149697faf20",
+    "version": "0.7.9",
+    "describe": "0.7.9+56f6c8b.dirty",
+    "commit": "56f6c8b076fdf543e31f6341dd1ca90218bf6472",
     "command_line": "gloam --api gl:core=3.3,gles2=3.0,egl=1.5 --merge --extensions GL_KHR_debug,GL_EXT_texture_filter_anisotropic,EGL_ANGLE_platform_angle,EGL_ANGLE_platform_angle_d3d,EGL_ANGLE_platform_angle_metal,EGL_ANGLE_platform_angle_opengl,EGL_ANGLE_platform_angle_vulkan --out-path gl-triangle/gloam c --alias"
   },
   "provenance": {
@@ -83,7 +83,7 @@
     },
     {
       "path": "include/gloam/egl.h",
-      "blob": "7338d7706744a0a780dcd136d54627473c29c430",
+      "blob": "4d697a0bbcabd342cbcdea978fa53f83fdf388df",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",
@@ -94,7 +94,7 @@
     },
     {
       "path": "include/gloam/gl.h",
-      "blob": "97ec50d385de75731881ff4ccd70782a81bf4029",
+      "blob": "975b304c55ada6cea0c693f1a7be9cf683a437c4",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",
@@ -113,7 +113,7 @@
     },
     {
       "path": "src/egl.c",
-      "blob": "69feeb902d01c192b1319dae9338dc392b24538a",
+      "blob": "d3eae1fcf1f3bfdb9ebba31d50331cb3145006cd",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",
@@ -124,7 +124,7 @@
     },
     {
       "path": "src/gl.c",
-      "blob": "8867b81d6b099afa25825fe934f40c5f86b5a062",
+      "blob": "3c7c27397da76ffb4fd6c0ee09373c27bbdc435f",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",
