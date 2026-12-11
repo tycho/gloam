@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.8",
-    "describe": "0.7.8+4ac1fe3.dirty",
-    "commit": "4ac1fe3fcaf5e7b7d467a2234f4de149697faf20",
+    "version": "0.7.9",
+    "describe": "0.7.9+56f6c8b.dirty",
+    "commit": "56f6c8b076fdf543e31f6341dd1ca90218bf6472",
     "command_line": "gloam --api egl --out-path examples/rust/egl-info/gloam rust --alias"
   },
   "provenance": {
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/egl.rs",
-      "blob": "b041cd81ce89307aef59bc8e798ec10841ecb030",
+      "blob": "789fb9e2eaa8d28e25a5a6ec97806cf371d55fc2",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",

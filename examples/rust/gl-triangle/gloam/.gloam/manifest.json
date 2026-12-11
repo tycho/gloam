@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.8",
-    "describe": "0.7.8+4ac1fe3.dirty",
-    "commit": "4ac1fe3fcaf5e7b7d467a2234f4de149697faf20",
+    "version": "0.7.9",
+    "describe": "0.7.9+56f6c8b.dirty",
+    "commit": "56f6c8b076fdf543e31f6341dd1ca90218bf6472",
     "command_line": "gloam --api gl:core=3.3,gles2=3.0 --merge --out-path examples/rust/gl-triangle/gloam rust --alias --mx-global"
   },
   "provenance": {
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/gl.rs",
-      "blob": "9963f5fb609e6c9e233c69f05127a343048d0ae0",
+      "blob": "d0ab6ee4f73104f9e3dfbdda188f584abddcf896",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",

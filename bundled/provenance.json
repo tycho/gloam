@@ -61,8 +61,8 @@
       "repo": "KhronosGroup/Vulkan-Docs",
       "repo_url": "https://github.com/KhronosGroup/Vulkan-Docs",
       "path_in_repo": "xml/vk.xml",
-      "commit": "ec77e84a2a1d5c56f4fead970a1db9150ec39d1b",
-      "blob": "dafb66033816b17440b370b03bfaafaa0bf913f7"
+      "commit": "5adf3d5f0c06dabf6c532aa263d2dcade334341a",
+      "blob": "584cebce1eb2576dee233e43f2c79f3dbaa1fbe9"
     },
     "vk_video/vulkan_video_codec_av1std.h": {
       "repo": "KhronosGroup/Vulkan-Headers",
