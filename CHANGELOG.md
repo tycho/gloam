@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.10](https://github.com/tycho/gloam/compare/0.7.9...0.7.10) - 2026-12-11
+
+### Other
+
+- update bundled specs, headers, and provenance
+- *(cargo)* update locked dependencies
+
 ## [0.7.9](https://github.com/tycho/gloam/compare/0.7.8...0.7.9) - 2026-12-07
 
 ### Added
