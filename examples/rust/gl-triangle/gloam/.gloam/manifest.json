@@ -2,8 +2,8 @@
   "schema_version": 2,
   "gloam": {
     "version": "0.7.9",
-    "describe": "0.7.9+56f6c8b.dirty",
-    "commit": "56f6c8b076fdf543e31f6341dd1ca90218bf6472",
+    "describe": "0.7.9+037ea09.dirty",
+    "commit": "037ea092e246f93bf6c2898cfd5ade0423e39a93",
     "command_line": "gloam --api gl:core=3.3,gles2=3.0 --merge --out-path examples/rust/gl-triangle/gloam rust --alias --mx-global"
   },
   "provenance": {
@@ -25,7 +25,7 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/gl_angle_ext.xml",
-      "commit": "f6ac46fa7b96ec1e0166bb99cf52adb9751b903c",
+      "commit": "dd43f14fc4a2c80a01bf622e8d41a5bdb0e09342",
       "blob": "92dbe5c39efb7c58d39f7f10f6a717d70a6b24a7"
     },
     "glsl_exts.xml": {
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/gl.rs",
-      "blob": "d0ab6ee4f73104f9e3dfbdda188f584abddcf896",
+      "blob": "2786af6e0c953b99267e974e09a25bd601cf3f30",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",
