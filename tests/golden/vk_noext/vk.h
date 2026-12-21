@@ -5974,6 +5974,7 @@ typedef enum VkDriverId {
     VK_DRIVER_ID_MOMOTEN = 34 /* momoten Vulkan-on-OpenCL implementation */,
     VK_DRIVER_ID_AURORA_BOREALIS = 35 /* Aurora Silicon */,
     VK_DRIVER_ID_MESA_DORAJI = 36 /* Mesa open source project */,
+    VK_DRIVER_ID_MESA_ETNAVK = 37 /* Mesa open source project */,
     VK_DRIVER_ID_AMD_PROPRIETARY_KHR = VK_DRIVER_ID_AMD_PROPRIETARY,
     VK_DRIVER_ID_AMD_OPEN_SOURCE_KHR = VK_DRIVER_ID_AMD_OPEN_SOURCE,
     VK_DRIVER_ID_MESA_RADV_KHR = VK_DRIVER_ID_MESA_RADV,
@@ -8397,7 +8398,7 @@ typedef enum VkImageTilingControlEXT {
  * same platform guard are coalesced into a single #ifdef/#endif block.
  */
 /* Version of this file */
-#define VK_HEADER_VERSION 371
+#define VK_HEADER_VERSION 372
 
 #define VK_DEFINE_HANDLE(object) typedef struct object##_T* object;
 

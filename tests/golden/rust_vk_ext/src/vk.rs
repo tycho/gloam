@@ -5519,6 +5519,7 @@ pub const VK_DRIVER_ID_NIKKI: VkDriverId = VkDriverId(33);
 pub const VK_DRIVER_ID_MOMOTEN: VkDriverId = VkDriverId(34);
 pub const VK_DRIVER_ID_AURORA_BOREALIS: VkDriverId = VkDriverId(35);
 pub const VK_DRIVER_ID_MESA_DORAJI: VkDriverId = VkDriverId(36);
+pub const VK_DRIVER_ID_MESA_ETNAVK: VkDriverId = VkDriverId(37);
 pub const VK_DRIVER_ID_AMD_PROPRIETARY_KHR: VkDriverId = VkDriverId(1);
 pub const VK_DRIVER_ID_AMD_OPEN_SOURCE_KHR: VkDriverId = VkDriverId(2);
 pub const VK_DRIVER_ID_MESA_RADV_KHR: VkDriverId = VkDriverId(3);
