@@ -2,8 +2,8 @@
   "schema_version": 2,
   "gloam": {
     "version": "0.7.9",
-    "describe": "0.7.9+56f6c8b.dirty",
-    "commit": "56f6c8b076fdf543e31f6341dd1ca90218bf6472",
+    "describe": "0.7.9+037ea09.dirty",
+    "commit": "037ea092e246f93bf6c2898cfd5ade0423e39a93",
     "command_line": "gloam --api vk=1.3 --extensions VK_KHR_surface,VK_KHR_swapchain,VK_KHR_get_physical_device_properties2,VK_KHR_portability_enumeration --out-path examples/c/vk-cube/gloam c --loader"
   },
   "provenance": {
@@ -11,8 +11,8 @@
       "repo": "KhronosGroup/Vulkan-Docs",
       "repo_url": "https://github.com/KhronosGroup/Vulkan-Docs",
       "path_in_repo": "xml/vk.xml",
-      "commit": "5adf3d5f0c06dabf6c532aa263d2dcade334341a",
-      "blob": "584cebce1eb2576dee233e43f2c79f3dbaa1fbe9"
+      "commit": "768c9c7221ea8d70b5239baab0d5aef0cdaf6002",
+      "blob": "6757feb3cd3152821759e2aa85584661e235b3f6"
     },
     "vulkan/vk_platform.h": {
       "repo": "KhronosGroup/Vulkan-Headers",
@@ -32,7 +32,7 @@
   "output": [
     {
       "path": "include/gloam/vk.h",
-      "blob": "ef5a831ac2eabc89db92ac905a7f0f322ac1ddda",
+      "blob": "96e26cecff855f846e92870aaa6a4c80b4d66b09",
       "derived_from": [
         "vk.xml",
         "vulkan/vk_platform.h",
@@ -57,7 +57,7 @@
     },
     {
       "path": "src/vk.c",
-      "blob": "0425dcc21a9259a78794009c457ef1db99f01b6e",
+      "blob": "422e0fdc5214d6bd44eba375e9b0202f25af64cb",
       "derived_from": [
         "vk.xml",
         "vulkan/vk_platform.h",
