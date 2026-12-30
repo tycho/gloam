@@ -203,62 +203,6 @@ fn bootstrap_names(spec: Spec) -> &'static [&'static str] {
 }
 
 // ---------------------------------------------------------------------------
-// Tests
-// ---------------------------------------------------------------------------
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn pfn_type_vulkan_keeps_command_case() {
-        assert_eq!(
-            pfn_type_name(Spec::Vk, "vkCreateInstance"),
-            "PFN_vkCreateInstance"
-        );
-    }
-
-    #[test]
-    fn pfn_type_gl_family_strips_prefix_before_uppercasing() {
-        assert_eq!(pfn_type_name(Spec::Gl, "glCullFace"), "PFNGLCULLFACEPROC");
-        assert_eq!(
-            pfn_type_name(Spec::Glx, "glXQueryVersion"),
-            "PFNGLXQUERYVERSIONPROC"
-        );
-    }
-
-    fn param(type_raw: &str, name: &str) -> Param {
-        Param {
-            type_raw: type_raw.to_string(),
-            ty: crate::parse::ctype::TypeRef::parse(type_raw).unwrap(),
-            name: name.to_string(),
-        }
-    }
-
-    #[test]
-    fn params_str_empty_is_void() {
-        assert_eq!(params_str(&[]), "void");
-    }
-
-    #[test]
-    fn params_str_joins_type_and_name() {
-        assert_eq!(
-            params_str(&[param("GLenum", "mode"), param("const GLuint *", "ids")]),
-            "GLenum mode, const GLuint * ids"
-        );
-    }
-
-    #[test]
-    fn params_str_array_param_emitted_verbatim() {
-        // type_raw already carries the name and array suffix.
-        assert_eq!(
-            params_str(&[param("float blendConstants[4]", "blendConstants")]),
-            "float blendConstants[4]"
-        );
-    }
-}
-
-// ---------------------------------------------------------------------------
 // Protection-grouped view types
 // ---------------------------------------------------------------------------
 
@@ -384,5 +328,61 @@ impl FnNameLayout {
             offsets,
             offset_type,
         }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Tests
+// ---------------------------------------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pfn_type_vulkan_keeps_command_case() {
+        assert_eq!(
+            pfn_type_name(Spec::Vk, "vkCreateInstance"),
+            "PFN_vkCreateInstance"
+        );
+    }
+
+    #[test]
+    fn pfn_type_gl_family_strips_prefix_before_uppercasing() {
+        assert_eq!(pfn_type_name(Spec::Gl, "glCullFace"), "PFNGLCULLFACEPROC");
+        assert_eq!(
+            pfn_type_name(Spec::Glx, "glXQueryVersion"),
+            "PFNGLXQUERYVERSIONPROC"
+        );
+    }
+
+    fn param(type_raw: &str, name: &str) -> Param {
+        Param {
+            type_raw: type_raw.to_string(),
+            ty: crate::parse::ctype::TypeRef::parse(type_raw).unwrap(),
+            name: name.to_string(),
+        }
+    }
+
+    #[test]
+    fn params_str_empty_is_void() {
+        assert_eq!(params_str(&[]), "void");
+    }
+
+    #[test]
+    fn params_str_joins_type_and_name() {
+        assert_eq!(
+            params_str(&[param("GLenum", "mode"), param("const GLuint *", "ids")]),
+            "GLenum mode, const GLuint * ids"
+        );
+    }
+
+    #[test]
+    fn params_str_array_param_emitted_verbatim() {
+        // type_raw already carries the name and array suffix.
+        assert_eq!(
+            params_str(&[param("float blendConstants[4]", "blendConstants")]),
+            "float blendConstants[4]"
+        );
     }
 }
